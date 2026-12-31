@@ -8,9 +8,11 @@ I wanted something where I could look at the data first and then try ideas quick
 
 ## Screenshots
 
-![Dataset preview](screenshots/preview.png)
-![Results and decision regions](screenshots/results.png)
-![Comparing two runs](screenshots/compare.png)
+![Screenshot 1](screenshots/Screenshot%201.png)
+
+![Screenshot 2](screenshots/Screenshot%202.png)
+
+![Screenshot 3](screenshots/Screenshot%203.png)
 
 ## What it does
 
