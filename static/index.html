@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>ModelTinker</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/static/style.css" />
+  <header>
+    <h1>ModelTinker</h1>
+    Change one thing, run it, see what moves.
+  </header>
+  <main>
+    <section id="side">
+      <label>Task<select id="task"></select></label
+      ><label>Dataset<select id="dataset"></select></label>
+      <label
+        >Or your CSV (last column is the target)<input type="file" id="file" accept=".csv"
+      /></label>
+      <label
+        >Noise (generated data)<input
+          type="range"
+          id="noise"
+          min="0"
+          max="0.6"
+          step="0.05"
+          value="0.15"
+      /></label>
+      <label>Feature on x<select id="x"></select></label
+      ><label>Feature on y<select id="y"></select></label>
+      <label>Model<select id="model"></select></label>
+      <div id="params"></div>
+      <label><input type="checkbox" id="scale" checked /> Standardize features</label>
+      <label><input type="checkbox" id="all_features" /> Train on all features</label>
+      <label
+        >Test share<input type="number" id="test_size" min="0.1" max="0.5" step="0.05" value="0.2"
+      /></label>
+      <label
+        >Tuning<select id="tune">
+          <option value="">Off, use my settings</option>
+          <option value="grid">Grid search</option>
+          <option value="random">Random search</option>
+        </select></label
+      >
+      <label>CV folds<input type="number" id="folds" min="2" max="10" value="5" /></label>
+      <button id="go">Run experiment</button>
+      <p id="err" role="alert"></p>
+    </section>
+    <div>
+      <section>
+        <h3>Dataset preview</h3>
+        <div id="preview" style="max-height: 420px; overflow: auto">Loading…</div>
+      </section>
+      <section>
+        <div class="row" id="metrics">Run an experiment to see results.</div>
+        <canvas id="plot" width="640" height="480"></canvas>
+        <div id="caption"></div>
+        <div id="actions" hidden>
+          <button id="pin">Pin for comparison</button>
+          <button id="code">Download as Python</button>
+        </div>
+      </section>
+      <section id="pinned" hidden>
+        <h3>Pinned run</h3>
+        <p id="pinned-title"></p>
+        <div class="row" id="pinned-metrics"></div>
+        <img id="pinned-plot" alt="Plot of the pinned run" style="width: 100%; max-width: 640px" />
+        <button id="unpin">Remove pinned run</button>
+      </section>
+      <section id="extra" hidden></section>
+      <section>
+        <h3>Run history</h3>
+        <table id="history"></table>
+        <button id="export">Download history as CSV</button>
+      </section>
+    </div>
+  </main>
+  <script src="/static/app.js"></script>
+</html>
